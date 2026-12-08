@@ -9,11 +9,7 @@ Esta versão web/PWA substitui a interface CustomTkinter quando quiser usar o me
 4. Cole URL e chave em `config.js` ou configure pela tela inicial da aplicação.
 
 ## 2. Publicar o aplicativo na Vercel
-O `index.html` está na raiz do repositório. Importe `gui2345768za-eng/polycards-1-0` na Vercel e use estas configurações:
-1. **Root Directory:** raiz do repositório (padrão).
-2. **Framework Preset:** `Other`.
-3. **Build Command:** vazio.
-4. **Output Directory:** `.`.
+O `index.html` está na raiz do repositório. Importe `gui2345768za-eng/polycards-1-0` na Vercel e deixe **Root Directory** na raiz do repositório (padrão). O arquivo `vercel.json` já configura o projeto como site estático, sem build, usando a raiz como diretório de saída.
 
 A Vercel publicará o app estático diretamente. Não selecione `tts_service` como Root Directory: essa pasta contém somente a API de áudio, não a interface. O app também pode ser hospedado em outro serviço estático HTTPS.
 
