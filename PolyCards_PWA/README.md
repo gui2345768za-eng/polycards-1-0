@@ -84,6 +84,8 @@ A PWA pode usar vozes neurais Edge TTS, que soam mais naturais que a voz básica
 3. Toque em **Salvar áudio** e depois em **Testar voz**.
 4. Use o botão de áudio dos cartões. A primeira geração pode demorar um pouco; o serviço guarda o MP3 em cache para reutilizar depois.
 
+As configurações de áudio ficam salvas apenas no navegador/aparelho atual. Para usar a mesma voz neural no PC e no celular, repita os passos 1–3 nos dois dispositivos com a mesma URL e o mesmo token. Sem isso, o celular usa a voz nativa disponível no navegador, que pode soar diferente ou ter qualidade inferior.
+
 Vozes femininas: polonês Zofia, inglês Ava (EUA), espanhol Elvira, francês Denise, alemão Katja, italiano Elsa e português brasileiro Francisca. Vozes masculinas: polonês Marek, inglês Andrew, espanhol Alvaro, francês Henri, alemão Conrad, italiano Diego e português Antonio. Se o serviço estiver indisponível, o aplicativo tenta usar a voz instalada no aparelho.
 
 **Privacidade e disponibilidade:** o texto da frase é enviado ao serviço de voz para gerar o MP3. Não envie conteúdo privado. Edge TTS usa um serviço online da Microsoft por meio da biblioteca `edge-tts`, não uma API oficial com SLA; a disponibilidade e as vozes podem mudar. Para uso comercial ou requisitos de disponibilidade, prefira um provedor oficial de síntese neural com credenciais próprias.
