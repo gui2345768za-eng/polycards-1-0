@@ -8,11 +8,14 @@ Esta versão web/PWA substitui a interface CustomTkinter quando quiser usar o me
 3. Em **Project Settings → API** (ou Connect), copie Project URL e a chave pública **anon/publishable**. Nunca use `service_role` no navegador.
 4. Cole URL e chave em `config.js` ou configure pela tela inicial da aplicação.
 
-## 2. Publicar para acesso de qualquer lugar
-Hospede a pasta inteira em um host estático HTTPS, por exemplo Netlify ou Cloudflare Pages.
-- Netlify: arraste a pasta `PolyCards_PWA` para o deploy manual do site.
-- Ou conecte um repositório Git e publique a pasta como diretório de publicação (publish directory).
-- Não é necessário servidor Python rodando no computador.
+## 2. Publicar o aplicativo na Vercel
+O `index.html` está na raiz do repositório. Importe `gui2345768za-eng/polycards-1-0` na Vercel e use estas configurações:
+1. **Root Directory:** raiz do repositório (padrão).
+2. **Framework Preset:** `Other`.
+3. **Build Command:** vazio.
+4. **Output Directory:** `.`.
+
+A Vercel publicará o app estático diretamente. Não selecione `tts_service` como Root Directory: essa pasta contém somente a API de áudio, não a interface. O app também pode ser hospedado em outro serviço estático HTTPS.
 
 Depois abra a URL HTTPS publicada no Windows e no iPhone. Crie uma conta e entre com o mesmo e-mail e senha nos dois dispositivos.
 
@@ -70,13 +73,11 @@ A aba **Diálogos** traz 12 conversas (6 em inglês e 6 em polonês) em três si
 A PWA pode usar vozes neurais Edge TTS, que soam mais naturais que a voz básica do navegador. O áudio é gerado por um pequeno serviço Python separado; não é necessário deixar o PC ligado depois de hospedar esse serviço.
 
 ### Publicar o serviço de áudio no Render
-1. Crie um repositório Git com esta pasta `PolyCards_PWA` e envie os arquivos.
-2. No Render, escolha **New → Web Service** e conecte o repositório.
-3. Em **Root Directory**, informe `PolyCards_PWA/tts_service` (ou apenas `tts_service` se essa pasta for a raiz do repositório).
-4. Build command: `pip install -r requirements.txt`
-5. Start command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
-6. Em Environment, crie `TTS_API_TOKEN` com um segredo longo e aleatório. Não publique esse token no Git.
-7. Publique o serviço e copie a URL HTTPS gerada pelo Render.
+O serviço de áudio é separado da interface. Para publicá-lo no Render, conecte o mesmo repositório e crie um Web Service usando `tts_service` como **Root Directory**. O arquivo `render.yaml` na raiz também contém a configuração do serviço.
+1. Build command: `pip install -r requirements.txt`
+2. Start command: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+3. Em Environment, crie `TTS_API_TOKEN` com um segredo longo e aleatório. Não publique esse token no Git.
+4. Publique o serviço e copie a URL HTTPS gerada pelo Render.
 
 ### Conectar a PWA ao áudio neural
 1. Abra PolyCards → Importar → **Voz neural Edge TTS**.
